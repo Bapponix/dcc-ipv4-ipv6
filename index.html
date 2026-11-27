@@ -467,23 +467,34 @@ title:"Data VLAN",
 html:`
 <p>Met VLAN's splits je een fysiek netwerk op in logische netwerken.</p>
 <h3>VLAN's aanmaken</h3>
-<pre>enable
+<pre>Switch 1,2,3
+enable
 configure terminal
 vlan 10
 name Sales
 exit
 vlan 20
 name IT
-exit</pre>
+exit</pre>switch 1,2
 <h3>Access-poort</h3>
 <pre>interface fa0/1
 switchport mode access
 switchport access vlan 10
 exit</pre>
 <h3>Trunk-poort</h3>
-<pre>interface fa0/24
+<pre>switch 3
+interface fa0/24
 switchport mode trunk
 switchport trunk allowed vlan 10,20
+exit</pre>
+<h3>Router</h3>
+<pre>router
+int g0/0
+no sh (geen ip geven als er niet om gevraagd word)
+int g0/0.10
+encapsualation dot1Q 10
+ip addr 10.10.10.1 255.0.0.0
+no sh
 exit</pre>
 `
 },
