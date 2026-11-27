@@ -325,12 +325,12 @@ html:`
 <p>Een Cisco-router kan zelf IP-adressen uitdelen.</p>
 <pre>enable
 configure terminal
-ip dhcp excluded-address 192.168.1.1 192.168.1.10
 ip dhcp pool LAN
 network 192.168.1.0 255.255.255.0
 default-router 192.168.1.1
 dns-server 8.8.8.8
-exit</pre>
+exit
+ip dhcp excluded-address 192.168.1.1 (ip router) 192.168.1.10 (ip exculde)</pre>
 <h3>Controleren</h3>
 <pre>show ip dhcp binding
 show ip dhcp pool</pre>
